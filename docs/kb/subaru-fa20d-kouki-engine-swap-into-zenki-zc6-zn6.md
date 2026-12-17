@@ -560,26 +560,6 @@ apart. Options A and C both leave that question open, and answering it wrongly
 means either a car that will not start or a mileage discrepancy you cannot
 undo.
 
-⚠️ Warning: **`241-4200` is the left-hand-drive part number.** Due to how tight
-the factory ECU location is, the LHD and RHD units use different mounting
-methods — a right-hand-drive vehicle needs **part `241-4000`** instead `[C]`.
-
-☝️ Advice: **The plug-in hardware and its supplied sample maps target the
-zenki-generation engine, not kouki.** A 2017+ donor will not run correctly on
-the standard plug-in ECU's out-of-the-box PCLink configuration — the following
-settings must be changed before the engine will run `[C]`:
-
-- **Crank trigger.** The kouki `FA20D` uses a Hall-effect crank sensor instead
-  of a reluctor, consistent with what this document already notes about the
-  generation gap — in PCLink, set **Trigger 1 Type** from `Reluctor` to
-  `Optical/Hall`, and set **Trigger 1 Pull-up** to `ON`.
-- **DI fuel pressure sensor.** The kouki sensor is a 4-pin unit, not the
-  earlier 3-pin part — a change consistent with the fuel-pressure-sensor
-  difference already flagged elsewhere in this document. Wire an **8.2 kΩ
-  pull-up resistor** between **`C7` (`An Volt 4`)** and 5 V, move the **DI Fuel
-  Pressure Source** setting from `An Volt 3` to `An Volt 4`, and recalibrate the
-  pressure curve to **0 kPa at 4.06 V** and **30,000 kPa at 0.46 V**.
-
 </details>
 
 <details>
@@ -954,7 +934,9 @@ before attempting to start the car.
 ⚠️ Warning: Do not repeatedly attempt to start the car through immobilizer
 failures hoping it resolves itself — resolve the registration first.
 
-#### Option A — OBD-II `DLC3` Pin-Jump Resync
+#### Option A — Kouki ECU Mated to Zenki Immobilizer via OBD-II `DLC3` Pin-Jump Resync
+
+Install the OEM factory ECM/ECU from the kouki donor.
 
 <figure>
   <img src="/kb/subaru-fa20d-kouki-engine-swap-into-zenki-zc6-zn6/zenki-dlc3-obdii-connector-pinout.png" alt="Subaru zenki factory electrical wiring connector list diagram of the D10 DLC3 OBD-II diagnostic connector, a 16-cavity trapezoidal connector, with cavity 4 and cavity 13 identified as the pins to jumper" />
@@ -1033,6 +1015,30 @@ for the car to start and run `[C]`. The same community source cites this
 procedure as appearing in the Toyota/Subaru factory service manual "around
 page 4985" `[C]` — well beyond the page range of either factory manual
 consulted directly for this document, and not independently verified here.
+
+#### Option B — Bypass Immobilizer with a Standalone ECU
+
+Replace the factory ECM entirely with a plug-in aftermarket standalone ECU that has no immobilizer dependency. Link G5 ECU Plug-In, part `241-4200`.
+
+⚠️ Warning: **`241-4200` is the left-hand-drive part number.** Due to how tight
+the factory ECU location is, the LHD and RHD units use different mounting
+methods — a right-hand-drive vehicle needs **part `241-4000`** instead `[C]`.
+
+☝️ Advice: **The plug-in hardware and its supplied sample maps target the
+zenki-generation engine, not kouki.** A 2017+ donor will not run correctly on
+the standard plug-in ECU's out-of-the-box PCLink configuration — the following
+settings must be changed before the engine will run `[C]`:
+
+- **Crank trigger.** The kouki `FA20D` uses a Hall-effect crank sensor instead
+  of a reluctor, consistent with what this document already notes about the
+  generation gap — in PCLink, set **Trigger 1 Type** from `Reluctor` to
+  `Optical/Hall`, and set **Trigger 1 Pull-up** to `ON`.
+- **DI fuel pressure sensor.** The kouki sensor is a 4-pin unit, not the
+  earlier 3-pin part — a change consistent with the fuel-pressure-sensor
+  difference already flagged elsewhere in this document. Wire an **8.2 kΩ
+  pull-up resistor** between **`C7` (`An Volt 4`)** and 5 V, move the **DI Fuel
+  Pressure Source** setting from `An Volt 3` to `An Volt 4`, and recalibrate the
+  pressure curve to **0 kPa at 4.06 V** and **30,000 kPa at 0.46 V**.
 
 (6.3) First start: check for leaks, listen for any timing-related knock or
 misfire that would indicate a crank/cam sensor or reluctor mismatch, and scan

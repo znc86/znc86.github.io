@@ -499,45 +499,27 @@ Three strategies are documented or reported in the community. None is a clean
 "just plug it in."
 
 <details open>
-  <summary>Option A (Not fully confirmed) — resync the kouki ECM into the existing zenki security set</summary>
+  <summary>Option A (Not fully confirmed) — resync the kouki ECM into the existing zenki security set via ODB-II jumper procedure</summary>
 
 Attempt to register the donor's ECM against the recipient's existing
 immobilizer module, dash cluster, and keys, via dealer or SSM4 tooling. **This
 is the least-verified option.**
+
 A mechanic on a separate completed swap thread
 warned generally that _"slapping ECUs around... prepare to deal with the
-engine immobiliser not wanting to go"_ `[C]`, and another poster on the same
-thread stated flatly that the older ECU's calibration is not compatible with
-the newer car's security pairing in the reverse direction — implying the
-mismatch runs both ways `[C]`. Treat this option as unproven; if you pursue it,
-confirm your specific shop's tooling can actually perform a cross-generation
-resync before you tear anything down.
+engine immobiliser not wanting to go"_ `[C]`.
 
-A second, non-dealer path is described across several `ft86club.com` threads —
-[Replacing a Bricked damaged or faulty ECU with new or used ECU FRS BRZ GT 86](https://www.ft86club.com/forums/showthread.php?t=102810)
-and [Ecu swappable? Potentially locked ecu](https://www.ft86club.com/forums/showthread.php?t=102320):
-loop a jumper wire across **pins 4 and 13 of the OBD-II `DLC3` connector**,
-turn the ignition to full ON (never crank or start the engine) with the
-recipient's own working key or Smart Entry fob left inside the car, and leave
-it completely undisturbed for a **minimum of 30 minutes** — the check-engine
-light is reported to flash if the loop is seated on the correct pins, which
-is said to put the control units into a communication/registration mode that
-lets a new ECU register against the existing security set `[C]`.
+The full step-by-step
+procedure, including the factory connector diagram for the exact cavities, is
+in [Phase 6, Option A](#phase-6-obdii-pin-jump) — read it in full, and don't
+attempt it until you reach that step.
 
-Posters
-describing it cite the factory service manual as the primary source and
-layer on practical precautions `[C]`:
-
-- Keep the battery well-charged.
-- Disconnect any switch-mode battery charger first (reported to introduce electrical noise
-  that can disrupt the registration).
-- Keep the door closed and reach through the window to work the ignition,
-  and keep the radio/fans/lights off to minimize electrical load during the window.
-
-⚠️ Warning: **This procedure is only confirmed same-generation.** No thread
+⚠️ Warning: **This jumper procedure is only confirmed same-generation.** No thread
 found during research reports anyone actually using it across the 2016/2017
 (zenki/kouki) boundary — every confirmed success described is one 2012–2016
-ECU swapped for another, or one 2017+ ECU for another. The same poster who
+ECU swapped for another, or one 2017-2020 ECU for another.
+
+The same poster who
 describes the jumper procedure separately states, about calibration rather
 than registration, that _"the 2017 ecu ROM's/calid is not compatable with
 2016 or earlier cars and earlier ecu rom's/calid is not compatable with 2017
@@ -547,10 +529,11 @@ whether the jumper procedure itself still applies to a MY2017+ ECU `[C]`.
 That's a different failure mode (calibration, not security registration),
 but it's one more sign that the 2016/2017 generation boundary is exactly
 where this platform's factory assumptions are already known to break down.
-**Treat the jumper procedure as an unverified lead for this specific
-cross-generation pairing, not a confirmed method — verifying whether it
+
+☝️ Advice: **Treat the jumper procedure as an unverified lead for this specific
+cross-generation pairing**, not a confirmed method — verifying whether it
 actually registers a kouki ECM into a zenki security set is work the builder
-has to do, ideally with a fallback plan (e.g. Option B) if it doesn't take.**
+has to do, ideally with a fallback plan (e.g. Option B) if it doesn't work.
 
 </details>
 
@@ -959,12 +942,97 @@ sensor/DI fuel rail wiring.
 engine sat dry for any length of time.
 
 (6.2) **Complete the immobilizer registration chosen in [Phase 2](#phase-2)**
-before attempting to start the car. Using recommended Option B, confirm the
-standalone ECU's own security handling (or lack of it). If using Option A or C,
-this happens via your dealer/locksmith's SSM4-equivalent tooling magicks.
+before attempting to start the car.
+
+- **Option A's community-sourced procedure is detailed below — follow it in
+  full before the first start attempt.**
+- Using recommended Option B, confirm the
+  standalone ECU's own security handling (or lack of it).
+- Option C's
+  registration happens via your dealer/locksmith's SSM4-equivalent tooling.
 
 ⚠️ Warning: Do not repeatedly attempt to start the car through immobilizer
 failures hoping it resolves itself — resolve the registration first.
+
+#### Option A — OBD-II `DLC3` Pin-Jump Resync
+
+<figure>
+  <img src="/kb/subaru-fa20d-kouki-engine-swap-into-zenki-zc6-zn6/zenki-dlc3-obdii-connector-pinout.png" alt="Subaru zenki factory electrical wiring connector list diagram of the D10 DLC3 OBD-II diagnostic connector, a 16-cavity trapezoidal connector, with cavity 4 and cavity 13 identified as the pins to jumper" />
+  <figcaption>
+    Figure 9: The <code>D10</code> <code>DLC3</code> connector cavity diagram.
+    Cavity <strong>4</strong> (<code>CG</code>, chassis ground) and cavity
+    <strong>13</strong> (<code>TC</code>, Terminal Check) are the two cavities
+    this procedure jumpers together — confirmed against <code>[RM-Z]</code>'s
+    own OBD circuit diagrams, which trace pin 4 to <code>CG</code> (page 140)
+    and pin 13 to the ECM's <code>TC</code> line (page 141).
+    <code>2013 Subaru BRZ Electrical Wiring.pdf</code>, page 392 `[RM-Z]`.
+  </figcaption>
+</figure>
+
+<details open>
+
+<summary>⚠️ Warning This procedure is only confirmed same-generation</summary>
+
+No document found reports anyone actually using it across the 2016/2017
+(zenki/kouki) boundary, every confirmed success described is one 2012–2016
+ECU swapped for another, or one 2017-2020 ECU for another.
+
+The poster who describes the jumper procedure separately states:
+
+> _"the 2017 ecu ROM's/calid is not compatable with 2016 or earlier cars and earlier ecu rom's/calid is not compatable with 2017 cars... you wont get a 2017 car to start on earlier than 2017 rom, and you wont get an early car to work on 2017"_
+
+**Treat the jumper procedure as an unverified lead** for this specific
+cross-generation pairing, **have a fallback plan (e.g. Option B) if it doesn't work.**
+
+</details>
+
+⚠️ Warning: **No source consulted for this document specifies a
+start-attempt count that triggers a security lockout on this platform.**
+Treat the general rule above — don't repeat failed starts hoping it resolves
+itself — as the operative limit rather than assuming a specific retry budget
+is safe. Stop and re-check the jumper, battery condition, and dwell time
+before trying again.
+
+<a id="phase-6-obdii-pin-jump"></a>
+
+OBD-II DLC3 Pin-Jump Resync Procedure
+
+- **Charge the battery first**, and disconnect any switch-mode charger or
+  maintainer before starting — reported to introduce electrical noise that
+  can disrupt the registration.
+- **With the ignition off**, loop a jumper wire across cavity 4 (`CG`) and
+  cavity 13 (`TC`) of the `D10` `DLC3` connector — see Figure 9.
+  - Keep the door closed and reach through the window to operate the ignition
+  - Keep the radio, fans, and lights off to minimize electrical load — opening a door cycles the window and introduces exactly the kind of electrical spike this procedure is trying to avoid `[C]`.
+- **With the vehicle in Park/Nutral**
+- **Turn the ignition to full ON** (do not press the clutch/do not engine-start/not accessory) with the recipient's own
+  working key, or two presses of the Smart Entry fob's start button (in park,
+  without pressing the clutch) with the fob left inside the car.
+  **Do not attempt to crank or start the engine.**
+- **Leave it completely undisturbed for a minimum of 30 minutes.** Do not
+  remove the key/fob from the car during this window. The check-engine light
+  is reported to flash if the loop is seated on the correct cavities — the
+  only confirmation available that the registration/communication mode has
+  engaged.
+- **Reach through the window and turn the ignition off** without opening the
+  door, then remove the jumper and close up the connector.
+- Start the car normally and let it idle for **more than 5 seconds** before
+  treating the resync as successful `[C]`.
+
+☝️ Advice: **A donor ECU may carry its own aftermarket tuning lock, separate
+from the factory immobilizer.** Community guidance for this same procedure
+notes that a used ECU previously tuned with a system like EcuTek or BRZEdit
+may need to be unlocked with that same tuning tool first — this jumper
+procedure resyncs the factory immobilizer pairing, not an aftermarket tune
+lock `[C]`.
+
+☝️ Advice: **The recipient's VIN does not need to be written into the ECU for
+this procedure to work.** Entering the VIN via Techstream is reported to be
+optional — needed only if a dealer or licensing tool checks for it later, not
+for the car to start and run `[C]`. The same community source cites this
+procedure as appearing in the Toyota/Subaru factory service manual "around
+page 4985" `[C]` — well beyond the page range of either factory manual
+consulted directly for this document, and not independently verified here.
 
 (6.3) First start: check for leaks, listen for any timing-related knock or
 misfire that would indicate a crank/cam sensor or reluctor mismatch, and scan
